@@ -1,0 +1,1046 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Instituto Tecnológico de Tuxtepec</title>
+
+    <style>
+        /* =========================
+           CONFIGURACIÓN GENERAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2937;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================
+           BARRA SUPERIOR
+        ========================== */
+
+        .barra-superior {
+            background: #123c69;
+            color: white;
+            padding: 9px 7%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        /* =========================
+           ENCABEZADO
+        ========================== */
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icono {
+            width: 55px;
+            height: 55px;
+            background: #0b5ed7;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 17px;
+            box-shadow: 0 5px 12px rgba(11, 94, 215, 0.25);
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            color: #123c69;
+        }
+
+        .logo p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           MENÚ
+        ========================== */
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #374151;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #0b5ed7;
+        }
+
+        .boton {
+            background: #0b5ed7;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .boton:hover {
+            background: #084298;
+        }
+
+        /* =========================
+           PORTADA
+        ========================== */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            padding: 80px 7%;
+
+            background:
+                linear-gradient(
+                    rgba(8, 35, 65, 0.78),
+                    rgba(8, 35, 65, 0.78)
+                ),
+                url("tec.png");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-contenido {
+            max-width: 750px;
+            color: white;
+        }
+
+        .hero-contenido > span {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 18px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero h2 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 35px;
+            color: #e5e7eb;
+        }
+
+        .hero-botones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-principal,
+        .btn-secundario {
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-principal {
+            background: #0b5ed7;
+            color: white;
+        }
+
+        .btn-principal:hover {
+            background: #084298;
+            transform: translateY(-2px);
+        }
+
+        .btn-secundario {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secundario:hover {
+            background: white;
+            color: #123c69;
+        }
+
+        /* =========================
+           SECCIONES
+        ========================== */
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .titulo {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .titulo span {
+            color: #0b5ed7;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .titulo h2 {
+            font-size: 38px;
+            color: #123c69;
+            margin: 10px 0;
+        }
+
+        .titulo p {
+            color: #6b7280;
+        }
+
+        /* =========================
+           INSTITUCIÓN
+        ========================== */
+
+        .institucion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .institucion img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .institucion-texto h2 {
+            color: #123c69;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .institucion-texto p {
+            color: #5b6470;
+            margin-bottom: 18px;
+        }
+
+        /* =========================
+           TARJETAS
+        ========================== */
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.13);
+        }
+
+        .icono {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta h3 {
+            color: #123c69;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta p {
+            color: #6b7280;
+        }
+
+        /* =========================
+           CARRERAS
+        ========================== */
+
+        .carreras {
+            background: #123c69;
+            color: white;
+        }
+
+        .carreras .titulo h2 {
+            color: white;
+        }
+
+        .carreras .titulo p {
+            color: #dbeafe;
+        }
+
+        .carreras .titulo span {
+            color: #60a5fa;
+        }
+
+        .lista-carreras {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .carrera {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 22px;
+            border-radius: 12px;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .carrera:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateX(5px);
+        }
+
+        /* =========================
+           NOTICIAS
+        ========================== */
+
+        .noticias {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .noticia {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+
+        .noticia:hover {
+            transform: translateY(-7px);
+        }
+
+        .noticia-img {
+            height: 150px;
+            background: #e8f1ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+        }
+
+        .noticia-contenido {
+            padding: 25px;
+        }
+
+        .noticia h3 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .noticia p {
+            color: #6b7280;
+        }
+
+        /* =========================
+           CONTACTO
+        ========================== */
+
+        .contacto {
+            background: #f3f6fa;
+        }
+
+        .contacto-contenido {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contacto h2 {
+            color: #123c69;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .contacto p {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .dato {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .dato strong {
+            display: block;
+            color: #123c69;
+            margin-bottom: 3px;
+        }
+
+        .formulario {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .formulario input,
+        .formulario textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .formulario input:focus,
+        .formulario textarea:focus {
+            border-color: #0b5ed7;
+        }
+
+        .formulario textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .formulario button {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            background: #0b5ed7;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .formulario button:hover {
+            background: #084298;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #071d33;
+            color: #d1d5db;
+            text-align: center;
+            padding: 30px 7%;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        footer p:last-child {
+            margin-top: 5px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .institucion,
+            .contacto-contenido {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjetas,
+            .noticias {
+                grid-template-columns: 1fr;
+            }
+
+            .lista-carreras {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .barra-superior {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
+            }
+
+            .logo h1 {
+                font-size: 16px;
+            }
+
+            nav ul {
+                gap: 12px;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 550px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .hero h2 {
+                font-size: 38px;
+            }
+
+            .titulo h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         BARRA SUPERIOR
+    ========================== -->
+
+    <div class="barra-superior">
+
+        <span>Instituto Tecnológico de Tuxtepec</span>
+
+        <span>San Juan Bautista Tuxtepec, Oaxaca</span>
+
+    </div>
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-icono">
+                ITT
+            </div>
+
+            <div>
+                <h1>Instituto Tecnológico de Tuxtepec</h1>
+                <p>Educación tecnológica de calidad</p>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="#inicio">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="#institucion">Institución</a>
+                </li>
+
+                <li>
+                    <a href="#carreras">Carreras</a>
+                </li>
+
+                <li>
+                    <a href="#noticias">Noticias</a>
+                </li>
+
+                <li>
+                    <a href="#contacto" class="boton">
+                        Contacto
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-contenido">
+
+                <span>Bienvenidos al ITT</span>
+
+                <h2>
+                    Formación profesional para transformar el futuro
+                </h2>
+
+                <p>
+                    Somos una institución comprometida con la educación,
+                    la innovación tecnológica y el desarrollo profesional
+                    de nuestros estudiantes.
+                </p>
+
+                <div class="hero-botones">
+
+                    <a href="#carreras" class="btn-principal">
+                        Conoce nuestras carreras
+                    </a>
+
+                    <a href="#institucion" class="btn-secundario">
+                        Conócenos
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSTITUCIÓN -->
+
+        <section id="institucion">
+
+            <div class="titulo">
+
+                <span>Quiénes somos</span>
+
+                <h2>Nuestra institución</h2>
+
+                <p>
+                    Conoce nuestra misión, visión y compromiso
+                    con la formación de profesionales.
+                </p>
+
+            </div>
+
+
+            <div class="institucion">
+
+                <img src="tec.png"
+                     alt="Instituto Tecnológico de Tuxtepec">
+
+                <div class="institucion-texto">
+
+                    <h2>
+                        Educación que impulsa el desarrollo
+                    </h2>
+
+                    <p>
+                        El Instituto Tecnológico de Tuxtepec tiene como
+                        propósito contribuir a la formación integral de
+                        profesionales capaces de responder a las necesidades
+                        de la sociedad.
+                    </p>
+
+                    <p>
+                        A través de la educación tecnológica, buscamos
+                        desarrollar conocimientos, habilidades y valores
+                        que permitan a nuestros estudiantes participar
+                        activamente en el desarrollo de su comunidad.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MISIÓN, VISIÓN Y VALORES -->
+
+        <section style="background-color:#f5f7fa;">
+
+            <div class="titulo">
+
+                <span>Nuestra identidad</span>
+
+                <h2>Lo que nos representa</h2>
+
+            </div>
+
+
+            <div class="tarjetas">
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+                        🎯
+                    </div>
+
+                    <h3>Misión</h3>
+
+                    <p>
+                        Formar profesionales competentes mediante
+                        una educación tecnológica integral.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+                        🚀
+                    </div>
+
+                    <h3>Visión</h3>
+
+                    <p>
+                        Ser una institución reconocida por su calidad
+                        educativa, innovación y compromiso social.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+                        ⭐
+                    </div>
+
+                    <h3>Valores</h3>
+
+                    <p>
+                        Responsabilidad, respeto, honestidad,
+                        compromiso y trabajo colaborativo.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CARRERAS -->
+
+        <section class="carreras" id="carreras">
+
+            <div class="titulo">
+
+                <span>Oferta académica</span>
+
+                <h2>Nuestras carreras</h2>
+
+                <p>
+                    Conoce algunas de las áreas de formación
+                    profesional disponibles.
+                </p>
+
+            </div>
+
+
+            <div class="lista-carreras">
+
+                <div class="carrera">
+                    💻 Ingeniería en Sistemas Computacionales
+                </div>
+
+                <div class="carrera">
+                    ⚙️ Ingeniería Industrial
+                </div>
+
+                <div class="carrera">
+                    🔧 Ingeniería Electromecánica
+                </div>
+
+                <div class="carrera">
+                    🏗️ Ingeniería Civil
+                </div>
+
+                <div class="carrera">
+                    📊 Ingeniería en Gestión Empresarial
+                </div>
+
+                <div class="carrera">
+                    💡 Ingeniería en Tecnologías de la Información
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTICIAS -->
+
+        <section id="noticias">
+
+            <div class="titulo">
+
+                <span>Información</span>
+
+                <h2>Noticias y actividades</h2>
+
+                <p>
+                    Consulta información importante de nuestra institución.
+                </p>
+
+            </div>
+
+
+            <div class="noticias">
+
+                <article class="noticia">
+
+                    <div class="noticia-img">
+                        🎓
+                    </div>
+
+                    <div class="noticia-contenido">
+
+                        <h3>
+                            Actividades académicas
+                        </h3>
+
+                        <p>
+                            Conoce las actividades y eventos
+                            relacionados con nuestra comunidad estudiantil.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="noticia">
+
+                    <div class="noticia-img">
+                        💻
+                    </div>
+
+                    <div class="noticia-contenido">
+
+                        <h3>
+                            Innovación tecnológica
+                        </h3>
+
+                        <p>
+                            Participación de estudiantes en proyectos
+                            relacionados con tecnología e innovación.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="noticia">
+
+                    <div class="noticia-img">
+                        📢
+                    </div>
+
+                    <div class="noticia-contenido">
+
+                        <h3>
+                            Avisos importantes
+                        </h3>
+
+                        <p>
+                            Mantente informado sobre actividades,
+                            fechas y comunicados institucionales.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACTO -->
+
+        <section class="contacto" id="contacto">
+
+            <div class="contacto-contenido">
+
+                <div>
+
+                    <h2>
+                        ¿Necesitas información?
+                    </h2>
+
+                    <p>
+                        Ponte en contacto con nosotros para conocer
+                        más acerca de nuestra institución.
+                    </p>
+
+
+                    <div class="dato">
+
+                        <strong>📍 Dirección</strong>
+
+                        San Juan Bautista Tuxtepec, Oaxaca, México
+
+                    </div>
+
+
+                    <div class="dato">
+
+                        <strong>📧 Correo</strong>
+
+                        contacto@instituto.edu.mx
+
+                    </div>
+
+
+                    <div class="dato">
+
+                        <strong>☎ Teléfono</strong>
+
+                        (287) 000-0000
+
+                    </div>
+
+                </div>
+
+
+                <div class="formulario">
+
+                    <form>
+
+                        <input
+                            type="text"
+                            placeholder="Nombre completo"
+                            required
+                        >
+
+                        <input
+                            type="email"
+                            placeholder="Correo electrónico"
+                            required
+                        >
+
+                        <textarea
+                            placeholder="Escribe tu mensaje..."
+                            required
+                        ></textarea>
+
+                        <button type="submit">
+                            Enviar mensaje
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026
+            <strong>Instituto Tecnológico de Tuxtepec</strong>.
+            Todos los derechos reservados.
+        </p>
+
+        <p>
+            Página institucional
+        </p>
+
+    </footer>
+
+</body>
+</html>
+```
